@@ -1,0 +1,1934 @@
+{
+ "generated_by": "open-studio-master/scripts/index_build.py",
+ "source_pack": "open-higgsfield",
+ "token_estimate": "chars / 4, approximate",
+ "counts": {
+  "skills": 46,
+  "routes": 77,
+  "stages": 11,
+  "cost_full_pack_skill_md": 37122
+ },
+ "stages": {
+  "assembly": {
+   "what": "cut the film, upscale, dispatch",
+   "routes": [
+    "assembly.cut",
+    "assembly.ship"
+   ]
+  },
+  "audio": {
+   "what": "voice, music, sfx, mixing",
+   "routes": [
+    "audio.voice",
+    "audio.music",
+    "audio.music_mm",
+    "audio.sfx",
+    "audio.sfx3",
+    "audio.mix"
+   ]
+  },
+  "plan": {
+   "what": "preproduction: bible, shot list, server checks, story",
+   "routes": [
+    "plan.bible",
+    "plan.shots",
+    "plan.preflight",
+    "plan.lora",
+    "plan.previs_passes",
+    "plan.dispatch",
+    "plan.previs",
+    "plan.connect",
+    "plan.google_colab",
+    "plan.bootstrap",
+    "plan.hook"
+   ]
+  },
+  "post": {
+   "what": "captions, covers, publish bundles",
+   "routes": [
+    "vfx.matte_video",
+    "vfx.comp",
+    "post.upscale",
+    "post.interp",
+    "post.reframe",
+    "post.grade",
+    "post.captions",
+    "post.clean_text",
+    "post.clean_watermark",
+    "post.tighten",
+    "post.cover",
+    "post.publish"
+   ]
+  },
+  "qa": {
+   "what": "judge quality, continuity, audit",
+   "routes": [
+    "qa.still",
+    "qa.continuity",
+    "qa.shot",
+    "qa.audit"
+   ]
+  },
+  "still": {
+   "what": "generate keyframe stills",
+   "routes": [
+    "still.klein",
+    "still.klein_base",
+    "still.flux2_4b",
+    "still.flux2_9b"
+   ]
+  },
+  "still-fix": {
+   "what": "edit an existing still",
+   "routes": [
+    "fix.edit",
+    "fix.edit_fast",
+    "fix.angle",
+    "fix.closeup",
+    "fix.relight",
+    "fix.outpaint",
+    "fix.tryon",
+    "fix.matte",
+    "fix.relight_lights"
+   ]
+  },
+  "transition": {
+   "what": "bridge two shots",
+   "routes": [
+    "transition.flf",
+    "transition.cut"
+   ]
+  },
+  "vfx": {
+   "what": "add a stylised effect",
+   "routes": [
+    "vfx.restyle",
+    "vfx.motion",
+    "vfx.onetake",
+    "vfx.motion_ref",
+    "vfx.effect_ltx",
+    "vfx.recipe_read",
+    "vfx.recipe_apply"
+   ]
+  },
+  "video": {
+   "what": "animate a still, or text to video",
+   "routes": [
+    "video.i2v",
+    "video.i2v_se",
+    "video.t2v",
+    "video.lipsync",
+    "video.lipsync_wan",
+    "control.pose",
+    "control.canny",
+    "control.ltx",
+    "control.ltx_canny",
+    "control.ltx_depth",
+    "camera.fun",
+    "camera.ati",
+    "video.s2v",
+    "video.talk_music",
+    "video.a2v_ltx"
+   ]
+  },
+  "video-fix": {
+   "what": "transform an existing clip",
+   "routes": [
+    "video.redub",
+    "vfx.remove",
+    "vfx.remove_wan",
+    "vfx.swap",
+    "vfx.swap_ltx"
+   ]
+  }
+ },
+ "routes": [
+  {
+   "id": "plan.bible",
+   "stage": "plan",
+   "need": "story bible, cast, look",
+   "skill": "story-bible",
+   "workflow": "-",
+   "tiers": "*",
+   "fallback": "-"
+  },
+  {
+   "id": "plan.shots",
+   "stage": "plan",
+   "need": "beats, shot list, estimate",
+   "skill": "shot-planning",
+   "workflow": "-",
+   "tiers": "*",
+   "fallback": "-"
+  },
+  {
+   "id": "plan.preflight",
+   "stage": "plan",
+   "need": "check server nodes and weights",
+   "skill": "comfyui-preflight",
+   "workflow": "script:preflight.py",
+   "tiers": "*",
+   "fallback": "-"
+  },
+  {
+   "id": "still.klein",
+   "stage": "still",
+   "need": "keyframe, character, establishing",
+   "skill": "flux3-klein-stills",
+   "workflow": "flux3_klein_distilled_t2i.api.json",
+   "tiers": "draft,standard",
+   "fallback": "still.flux2_4b"
+  },
+  {
+   "id": "still.klein_base",
+   "stage": "still",
+   "need": "hero keyframe, text in frame, layout-heavy",
+   "skill": "flux3-klein-stills",
+   "workflow": "flux3_klein_t2i.api.json",
+   "tiers": "max",
+   "fallback": "still.klein"
+  },
+  {
+   "id": "still.flux2_4b",
+   "stage": "still",
+   "need": "keyframe fallback, fast draft",
+   "skill": "flux3-klein-stills",
+   "workflow": "flux2_klein_t2i_lean.api.json",
+   "tiers": "draft",
+   "fallback": "-"
+  },
+  {
+   "id": "still.flux2_9b",
+   "stage": "still",
+   "need": "keyframe alternative",
+   "skill": "flux3-klein-stills",
+   "workflow": "flux2_klein_9b_t2i.api.json",
+   "tiers": "-",
+   "fallback": "still.klein"
+  },
+  {
+   "id": "fix.edit",
+   "stage": "still-fix",
+   "need": "instruction edit, fix detail, change wardrobe",
+   "skill": "image-edit",
+   "workflow": "qwen_edit_2511_instruct.api.json",
+   "tiers": "standard,max",
+   "fallback": "fix.edit_fast"
+  },
+  {
+   "id": "fix.edit_fast",
+   "stage": "still-fix",
+   "need": "fast angle or edit",
+   "skill": "image-edit",
+   "workflow": "qwen_edit_2509_angle_lightning.api.json",
+   "tiers": "draft",
+   "fallback": "-"
+  },
+  {
+   "id": "fix.angle",
+   "stage": "still-fix",
+   "need": "new camera angle, coverage from master",
+   "skill": "image-edit",
+   "workflow": "qwen_edit_2511_angles.api.json",
+   "tiers": "*",
+   "fallback": "fix.edit_fast"
+  },
+  {
+   "id": "fix.closeup",
+   "stage": "still-fix",
+   "need": "push-in, close-up coverage",
+   "skill": "image-edit",
+   "workflow": "qwen_edit_2509_coverage_lightning.api.json",
+   "tiers": "*",
+   "fallback": "-"
+  },
+  {
+   "id": "fix.relight",
+   "stage": "still-fix",
+   "need": "relight, time of day",
+   "skill": "image-edit",
+   "workflow": "qwen_edit_2509_relight.api.json",
+   "tiers": "*",
+   "fallback": "-"
+  },
+  {
+   "id": "fix.outpaint",
+   "stage": "still-fix",
+   "need": "still to other aspect",
+   "skill": "image-edit",
+   "workflow": "qwen_image_outpaint_format.api.json",
+   "tiers": "*",
+   "fallback": "-"
+  },
+  {
+   "id": "fix.tryon",
+   "stage": "still-fix",
+   "need": "product or garment on person",
+   "skill": "image-edit",
+   "workflow": "qwen_edit_2511_try_on.api.json",
+   "tiers": "*",
+   "fallback": "fix.edit"
+  },
+  {
+   "id": "fix.matte",
+   "stage": "still-fix",
+   "need": "cut out product, transparent background",
+   "skill": "background-matte",
+   "workflow": "birefnet_image_transparent.api.json",
+   "tiers": "*",
+   "fallback": "-"
+  },
+  {
+   "id": "video.i2v",
+   "stage": "video",
+   "need": "animate keyframe (default)",
+   "skill": "ltx25-image-to-video",
+   "workflow": "ltx25_i2v_two_pass.api.json",
+   "tiers": "*",
+   "fallback": "video.i2v_se"
+  },
+  {
+   "id": "video.i2v_se",
+   "stage": "video",
+   "need": "start and end frame, chained shot",
+   "skill": "ltx25-image-to-video",
+   "workflow": "ltx25_start_frame_i2v.api.json",
+   "tiers": "*",
+   "fallback": "-"
+  },
+  {
+   "id": "video.t2v",
+   "stage": "video",
+   "need": "abstract or b-roll with no keyframe",
+   "skill": "ltx25-image-to-video",
+   "workflow": "ltx25_t2v.api.json",
+   "tiers": "draft",
+   "fallback": "video.i2v"
+  },
+  {
+   "id": "video.lipsync",
+   "stage": "video",
+   "need": "talking head, presenter, dialogue",
+   "skill": "lip-sync",
+   "workflow": "ltx23_lipsync_photo.api.json",
+   "tiers": "*",
+   "fallback": "video.lipsync_wan"
+  },
+  {
+   "id": "video.lipsync_wan",
+   "stage": "video",
+   "need": "singing, low-VRAM lip sync",
+   "skill": "lip-sync",
+   "workflow": "wan21_infinitetalk_single.api.json",
+   "tiers": "*",
+   "fallback": "-"
+  },
+  {
+   "id": "video.redub",
+   "stage": "video-fix",
+   "need": "re-dub existing clip",
+   "skill": "lip-sync",
+   "workflow": "ltx23_ic_lora_lipdub_video.api.json",
+   "tiers": "*",
+   "fallback": "-"
+  },
+  {
+   "id": "vfx.restyle",
+   "stage": "vfx",
+   "need": "restyle clip keep motion",
+   "skill": "restyle",
+   "workflow": "ltx_ic_lora_depth_restyle.api.json",
+   "tiers": "max",
+   "fallback": "vfx.motion"
+  },
+  {
+   "id": "vfx.motion",
+   "stage": "vfx",
+   "need": "drive photo with reference motion",
+   "skill": "restyle",
+   "workflow": "ltx25_motion_guide.api.json",
+   "tiers": "*",
+   "fallback": "-"
+  },
+  {
+   "id": "vfx.onetake",
+   "stage": "vfx",
+   "need": "fire, freeze, hologram, portal effect",
+   "skill": "one-take-vfx",
+   "workflow": "one_take_vfx_preset_node.api.json",
+   "tiers": "standard,max",
+   "fallback": "-"
+  },
+  {
+   "id": "vfx.remove",
+   "stage": "video-fix",
+   "need": "remove object, clean rig or logo",
+   "skill": "video-inpaint-remove",
+   "workflow": "ltx23_inpaint_remove.api.json",
+   "tiers": "standard,max",
+   "fallback": "vfx.remove_wan"
+  },
+  {
+   "id": "vfx.remove_wan",
+   "stage": "video-fix",
+   "need": "remove object (light)",
+   "skill": "video-inpaint-remove",
+   "workflow": "wan_vace_inpaint_remove.api.json",
+   "tiers": "draft",
+   "fallback": "-"
+  },
+  {
+   "id": "vfx.swap",
+   "stage": "video-fix",
+   "need": "recast person, swap face or product",
+   "skill": "character-swap-h3",
+   "workflow": "h3_swap_simple.api.json",
+   "tiers": "max",
+   "fallback": "vfx.swap_ltx"
+  },
+  {
+   "id": "vfx.swap_ltx",
+   "stage": "video-fix",
+   "need": "open swap fallback",
+   "skill": "character-swap-h3",
+   "workflow": "ltx23_motion_swap_open_fallback.api.json",
+   "tiers": "*",
+   "fallback": "-"
+  },
+  {
+   "id": "vfx.matte_video",
+   "stage": "post",
+   "need": "remove video background",
+   "skill": "background-matte",
+   "workflow": "birefnet_video_background.api.json",
+   "tiers": "*",
+   "fallback": "-"
+  },
+  {
+   "id": "vfx.comp",
+   "stage": "post",
+   "need": "composite generated element on plate",
+   "skill": "background-matte",
+   "workflow": "platelock_comp.api.json",
+   "tiers": "*",
+   "fallback": "-"
+  },
+  {
+   "id": "transition.flf",
+   "stage": "transition",
+   "need": "bridge two shots, morph, match cut",
+   "skill": "shot-transitions",
+   "workflow": "seam_ltx25_flf2v_transition.api.json",
+   "tiers": "max",
+   "fallback": "transition.cut"
+  },
+  {
+   "id": "transition.cut",
+   "stage": "transition",
+   "need": "plain cut or crossfade",
+   "skill": "film-assembly",
+   "workflow": "-",
+   "tiers": "draft,standard",
+   "fallback": "-"
+  },
+  {
+   "id": "audio.voice",
+   "stage": "audio",
+   "need": "narration, voice-over",
+   "skill": "voiceover",
+   "workflow": "voice_chatterbox_multilingual.api.json",
+   "tiers": "*",
+   "fallback": "-"
+  },
+  {
+   "id": "audio.music",
+   "stage": "audio",
+   "need": "music bed, song",
+   "skill": "music-sfx",
+   "workflow": "music_ace_step15.api.json",
+   "tiers": "*",
+   "fallback": "audio.music_mm"
+  },
+  {
+   "id": "audio.music_mm",
+   "stage": "audio",
+   "need": "music fallback",
+   "skill": "music-sfx",
+   "workflow": "music_minimax_music3.api.json",
+   "tiers": "-",
+   "fallback": "-"
+  },
+  {
+   "id": "audio.sfx",
+   "stage": "audio",
+   "need": "sound effect, ambience",
+   "skill": "music-sfx",
+   "workflow": "sfx_stable_audio_open.api.json",
+   "tiers": "*",
+   "fallback": "audio.sfx3"
+  },
+  {
+   "id": "audio.sfx3",
+   "stage": "audio",
+   "need": "sfx fallback",
+   "skill": "music-sfx",
+   "workflow": "sfx_stable_audio_3.api.json",
+   "tiers": "-",
+   "fallback": "-"
+  },
+  {
+   "id": "qa.still",
+   "stage": "qa",
+   "need": "judge keyframe or frame",
+   "skill": "still-qa",
+   "workflow": "script:judge.py",
+   "tiers": "*",
+   "fallback": "-"
+  },
+  {
+   "id": "qa.continuity",
+   "stage": "qa",
+   "need": "check joins between shots",
+   "skill": "continuity-check",
+   "workflow": "-",
+   "tiers": "*",
+   "fallback": "-"
+  },
+  {
+   "id": "post.upscale",
+   "stage": "post",
+   "need": "final upscale of approved shot",
+   "skill": "video-upscale",
+   "workflow": "seedvr2_video_upscale.api.json",
+   "tiers": "max",
+   "fallback": "-"
+  },
+  {
+   "id": "post.interp",
+   "stage": "post",
+   "need": "slow motion, higher fps",
+   "skill": "frame-interpolation",
+   "workflow": "film_frame_interpolation.api.json",
+   "tiers": "*",
+   "fallback": "-"
+  },
+  {
+   "id": "post.reframe",
+   "stage": "post",
+   "need": "vertical or square deliverable without crop",
+   "skill": "reframe-aspect",
+   "workflow": "ltx23_video_reframe.api.json",
+   "tiers": "max",
+   "fallback": "assembly.cut"
+  },
+  {
+   "id": "post.grade",
+   "stage": "post",
+   "need": "LUT, lens, camera shake, letterbox",
+   "skill": "camera-lens-lut",
+   "workflow": "backlot_direct.api.json",
+   "tiers": "standard,max",
+   "fallback": "-"
+  },
+  {
+   "id": "post.captions",
+   "stage": "post",
+   "need": "captions, subtitles",
+   "skill": "subtitles-captions",
+   "workflow": "script:make_srt.py",
+   "tiers": "*",
+   "fallback": "-"
+  },
+  {
+   "id": "assembly.cut",
+   "stage": "assembly",
+   "need": "final edit, audio mix, export",
+   "skill": "film-assembly",
+   "workflow": "script:assemble.py",
+   "tiers": "*",
+   "fallback": "-"
+  },
+  {
+   "id": "plan.lora",
+   "stage": "plan",
+   "need": "recurring identity, product or style needs a LoRA (human dataset gate)",
+   "skill": "lora-training",
+   "workflow": "script:dataset_check.py",
+   "tiers": "-",
+   "fallback": "-"
+  },
+  {
+   "id": "plan.previs_passes",
+   "stage": "plan",
+   "need": "3D blocking to OpenPose, depth and camera passes",
+   "skill": "previs-control-passes",
+   "workflow": "script:binding_apply.py",
+   "tiers": "-",
+   "fallback": "plan.previs"
+  },
+  {
+   "id": "plan.dispatch",
+   "stage": "plan",
+   "need": "spread shots over several GPUs or servers",
+   "skill": "multi-gpu-dispatch",
+   "workflow": "script:dispatch.py",
+   "tiers": "-",
+   "fallback": "-"
+  },
+  {
+   "id": "fix.relight_lights",
+   "stage": "still-fix",
+   "need": "placed lights, match plate lighting",
+   "skill": "relighting",
+   "workflow": "klein_relight_normals.api.json",
+   "tiers": "max",
+   "fallback": "fix.relight"
+  },
+  {
+   "id": "control.pose",
+   "stage": "video",
+   "need": "follow pose or blocking from a clip (previs or reference performance)",
+   "skill": "control-to-video",
+   "workflow": "wan_vace_pose_control.api.json",
+   "tiers": "-",
+   "fallback": "video.i2v"
+  },
+  {
+   "id": "control.canny",
+   "stage": "video",
+   "need": "follow layout or edges from a clip",
+   "skill": "control-to-video",
+   "workflow": "wan_vace_canny_control.api.json",
+   "tiers": "-",
+   "fallback": "control.pose"
+  },
+  {
+   "id": "control.ltx",
+   "stage": "video",
+   "need": "pose control on LTX-2 (official Comfy-Org template, converted to API)",
+   "skill": "control-to-video",
+   "workflow": "api/ltx2_pose_to_video.api.json",
+   "tiers": "-",
+   "fallback": "control.pose"
+  },
+  {
+   "id": "control.ltx_canny",
+   "stage": "video",
+   "need": "canny edge control on LTX-2 (official template, converted to API)",
+   "skill": "control-to-video",
+   "workflow": "api/ltx2_canny_to_video.api.json",
+   "tiers": "-",
+   "fallback": "control.canny"
+  },
+  {
+   "id": "control.ltx_depth",
+   "stage": "video",
+   "need": "depth control on LTX-2 (official template, converted to API)",
+   "skill": "control-to-video",
+   "workflow": "api/ltx2_depth_to_video.api.json",
+   "tiers": "-",
+   "fallback": "control.ltx"
+  },
+  {
+   "id": "camera.fun",
+   "stage": "video",
+   "need": "exact named camera move from a still (dolly, orbit, crane, whip)",
+   "skill": "camera-control",
+   "workflow": "wan_fun_camera_i2v.api.json",
+   "tiers": "-",
+   "fallback": "video.i2v"
+  },
+  {
+   "id": "camera.ati",
+   "stage": "video",
+   "need": "drawn object or camera trajectories (official template, converted to API; `params.tracks` = FL_PathAnimator paths_data JSON)",
+   "skill": "camera-control",
+   "workflow": "api/wan_ati_trajectory.api.json",
+   "tiers": "-",
+   "fallback": "camera.fun"
+  },
+  {
+   "id": "video.s2v",
+   "stage": "video",
+   "need": "full-body talking or singing performance driven by audio",
+   "skill": "audio-driven-motion",
+   "workflow": "wan22_s2v.api.json",
+   "tiers": "-",
+   "fallback": "video.lipsync_wan"
+  },
+  {
+   "id": "video.talk_music",
+   "stage": "video",
+   "need": "singer on a full music mix (vocal separation then InfiniteTalk)",
+   "skill": "audio-driven-motion",
+   "workflow": "wan21_infinitetalk_vocal_sep.api.json",
+   "tiers": "-",
+   "fallback": "video.s2v"
+  },
+  {
+   "id": "video.a2v_ltx",
+   "stage": "video",
+   "need": "LTX-2 audio-to-video from a still and a track (official template, converted to API)",
+   "skill": "audio-driven-motion",
+   "workflow": "api/ltx2_audio_to_video.api.json",
+   "tiers": "-",
+   "fallback": "video.s2v"
+  },
+  {
+   "id": "vfx.motion_ref",
+   "stage": "vfx",
+   "need": "transfer motion from a reference clip onto a still (IC-LoRA)",
+   "skill": "ltx-iclora-utils",
+   "workflow": "ltx23_ic_lora_motion.api.json",
+   "tiers": "-",
+   "fallback": "vfx.motion"
+  },
+  {
+   "id": "vfx.effect_ltx",
+   "stage": "vfx",
+   "need": "LTX-2.5 effect from a photo",
+   "skill": "ltx-iclora-utils",
+   "workflow": "ltx25_effects.api.json",
+   "tiers": "-",
+   "fallback": "vfx.onetake"
+  },
+  {
+   "id": "post.clean_text",
+   "stage": "post",
+   "need": "remove burned-in subtitles (rights-cleared footage only; official template, converted to API)",
+   "skill": "ltx-iclora-utils",
+   "workflow": "api/ltx23_remove_subtitles.api.json",
+   "tiers": "-",
+   "fallback": "-"
+  },
+  {
+   "id": "post.clean_watermark",
+   "stage": "post",
+   "need": "remove a platform watermark (rights-cleared footage only; converted template)",
+   "skill": "ltx-iclora-utils",
+   "workflow": "api/ltx23_remove_watermark.api.json",
+   "tiers": "-",
+   "fallback": "-"
+  },
+  {
+   "id": "vfx.recipe_read",
+   "stage": "vfx",
+   "need": "read an effect off a reference clip into a JSON recipe",
+   "skill": "effect-recipe-read",
+   "workflow": "forkfield_read_effect.api.json",
+   "tiers": "-",
+   "fallback": "-"
+  },
+  {
+   "id": "vfx.recipe_apply",
+   "stage": "vfx",
+   "need": "apply a read recipe to the user's photo",
+   "skill": "effect-recipe-read",
+   "workflow": "forkfield_apply_open_ltx.api.json",
+   "tiers": "-",
+   "fallback": "vfx.onetake"
+  },
+  {
+   "id": "qa.shot",
+   "stage": "qa",
+   "need": "measured QC: freeze, black, cuts, flicker, soft, clipping (overrides VLM)",
+   "skill": "shot-qc",
+   "workflow": "script:shot_qc.py",
+   "tiers": "*",
+   "fallback": "-"
+  },
+  {
+   "id": "plan.previs",
+   "stage": "plan",
+   "need": "prop or set previs mesh, blocking",
+   "skill": "image-to-3d",
+   "workflow": "trellis2_image_to_3d.api.json",
+   "tiers": "max",
+   "fallback": "-"
+  },
+  {
+   "id": "plan.connect",
+   "stage": "plan",
+   "need": "submit, poll, fetch, cancel",
+   "skill": "comfyui-connect",
+   "workflow": "script:comfy_client.py",
+   "tiers": "*",
+   "fallback": "-"
+  },
+  {
+   "id": "plan.google_colab",
+   "stage": "plan",
+   "need": "run on Google Colab: package a notebook bundle, or drive a running Google Colab ComfyUI (CU estimate, spend gate, resume)",
+   "skill": "google-colab-runner",
+   "workflow": "script:colab.py",
+   "tiers": "*",
+   "fallback": "-"
+  },
+  {
+   "id": "plan.bootstrap",
+   "stage": "plan",
+   "need": "detect GPU and VRAM, choose local or Colab, export COMFY_URL",
+   "skill": "setup-bootstrap",
+   "workflow": "script:bootstrap.py",
+   "tiers": "*",
+   "fallback": "-"
+  },
+  {
+   "id": "plan.hook",
+   "stage": "plan",
+   "need": "hook, viral pacing beats, CTA script",
+   "skill": "hook-and-script",
+   "workflow": "script:script_lint.py",
+   "tiers": "*",
+   "fallback": "-"
+  },
+  {
+   "id": "audio.mix",
+   "stage": "audio",
+   "need": "layer foley, whooshes, beat-synced SFX with narration",
+   "skill": "voice-and-sfx",
+   "workflow": "script:mix_audio.py",
+   "tiers": "*",
+   "fallback": "-"
+  },
+  {
+   "id": "post.tighten",
+   "stage": "post",
+   "need": "tight jump cuts, dead-air removal, dynamic captions",
+   "skill": "cut-wright",
+   "workflow": "script:cutwright.py",
+   "tiers": "*",
+   "fallback": "-"
+  },
+  {
+   "id": "post.cover",
+   "stage": "post",
+   "need": "thumbnail or cover frame, 9:16 and 16:9",
+   "skill": "thumbnail-cover",
+   "workflow": "script:cover.py",
+   "tiers": "*",
+   "fallback": "-"
+  },
+  {
+   "id": "qa.audit",
+   "stage": "qa",
+   "need": "final cut audit: dead air, safe zones, pacing, -14 LUFS",
+   "skill": "virality-audit",
+   "workflow": "script:audit.py",
+   "tiers": "*",
+   "fallback": "-"
+  },
+  {
+   "id": "post.publish",
+   "stage": "post",
+   "need": "titles, descriptions, hashtags, metadata bundles",
+   "skill": "auto-publisher",
+   "workflow": "script:bundle.py",
+   "tiers": "*",
+   "fallback": "-"
+  },
+  {
+   "id": "assembly.ship",
+   "stage": "assembly",
+   "need": "end-to-end short-form post-production and packaging",
+   "skill": "ship-reel",
+   "workflow": "script:ship.py",
+   "tiers": "*",
+   "fallback": "-"
+  }
+ ],
+ "skills": [
+  {
+   "name": "audio-driven-motion",
+   "dir": "audio-driven-motion",
+   "summary": "Make video whose motion is driven by an audio track (a talking or singing avatar with body motion, or music-reactive motion) using open-weights LTX-2 audio-to-video, LTX-2.3 image+audio-to-video, Wan ",
+   "files": {
+    "skill_md": 901,
+    "other_md": 6121,
+    "scripts": [
+     "scripts/comfy_client.py",
+     "scripts/preflight.py"
+    ],
+    "workflows": [
+     "workflows/api/humo.api.json",
+     "workflows/api/ltx23_image_audio_to_video.api.json",
+     "workflows/api/ltx2_audio_to_video.api.json",
+     "workflows/api/wan21_infinitetalk.api.json",
+     "workflows/api/wan21_infinitetalk_music.api.json",
+     "workflows/api/wan22_14b_s2v.api.json",
+     "workflows/ui/humo.ui.json",
+     "workflows/ui/ltx23_image_audio_to_video.ui.json",
+     "workflows/ui/ltx2_audio_to_video.ui.json",
+     "workflows/ui/wan21_infinitetalk.ui.json",
+     "workflows/ui/wan21_infinitetalk_music.ui.json",
+     "workflows/ui/wan22_14b_s2v.ui.json",
+     "workflows/wan21_infinitetalk_vocal_sep.api.json",
+     "workflows/wan22_s2v.api.json",
+     "workflows/wan22_s2v.defaults.json"
+    ],
+    "references": [
+     "references/requirements.md"
+    ],
+    "has_assets": true,
+    "other": []
+   },
+   "tokens": 901
+  },
+  {
+   "name": "auto-publisher",
+   "dir": "auto-publisher",
+   "summary": "Final packaging step - generates platform-specific titles, descriptions, hashtags and metadata bundles (JSON plus a copy-paste Markdown checklist) for YouTube Shorts, Instagram Reels and TikTok, valid",
+   "files": {
+    "skill_md": 1134,
+    "other_md": 356,
+    "scripts": [
+     "scripts/bundle.py"
+    ],
+    "workflows": [],
+    "references": [
+     "references/platform-limits.md"
+    ],
+    "has_assets": false,
+    "other": []
+   },
+   "tokens": 1134
+  },
+  {
+   "name": "background-matte",
+   "dir": "background-matte",
+   "summary": "Remove or replace backgrounds and pull mattes with open-weights BiRefNet in ComfyUI (stills to transparent or solid colour, video background removal), plus PlateLock plate compositing (difference matt",
+   "files": {
+    "skill_md": 455,
+    "other_md": 1424,
+    "scripts": [
+     "scripts/comfy_client.py",
+     "scripts/preflight.py"
+    ],
+    "workflows": [
+     "workflows/birefnet_image_solid.api.json",
+     "workflows/birefnet_image_transparent.api.json",
+     "workflows/birefnet_video_background.api.json",
+     "workflows/platelock_comp.api.json"
+    ],
+    "references": [
+     "references/requirements.md"
+    ],
+    "has_assets": true,
+    "other": []
+   },
+   "tokens": 455
+  },
+  {
+   "name": "camera-control",
+   "dir": "camera-control",
+   "summary": "Animate a still with an explicit, repeatable camera move (named trajectories such as orbit, dolly or crane, or drawn ATI point tracks) using open-weights Wan Fun Camera and Wan ATI in ComfyUI.",
+   "files": {
+    "skill_md": 805,
+    "other_md": 4120,
+    "scripts": [
+     "scripts/comfy_client.py",
+     "scripts/preflight.py"
+    ],
+    "workflows": [
+     "workflows/api/wan21_fun_camera_1_3b.api.json",
+     "workflows/api/wan22_14b_fun_camera.api.json",
+     "workflows/api/wan_ati_trajectory.api.json",
+     "workflows/ui/wan21_fun_camera_1_3b.ui.json",
+     "workflows/ui/wan22_14b_fun_camera.ui.json",
+     "workflows/ui/wan_ati_trajectory.ui.json",
+     "workflows/wan_fun_camera_director.api.json",
+     "workflows/wan_fun_camera_director.defaults.json",
+     "workflows/wan_fun_camera_i2v.api.json",
+     "workflows/wan_fun_camera_i2v.defaults.json"
+    ],
+    "references": [
+     "references/agentY-camera-move-control.md",
+     "references/requirements.md"
+    ],
+    "has_assets": true,
+    "other": []
+   },
+   "tokens": 805
+  },
+  {
+   "name": "camera-lens-lut",
+   "dir": "camera-lens-lut",
+   "summary": "Apply film-style camera moves (handheld, push, drift), lens effects, a 3D .cube grade LUT and letterboxing to a clip in ComfyUI with the bundled Backlot node pack.",
+   "files": {
+    "skill_md": 389,
+    "other_md": 937,
+    "scripts": [
+     "scripts/comfy_client.py",
+     "scripts/preflight.py"
+    ],
+    "workflows": [
+     "workflows/backlot_direct.api.json"
+    ],
+    "references": [
+     "references/requirements.md"
+    ],
+    "has_assets": true,
+    "other": []
+   },
+   "tokens": 389
+  },
+  {
+   "name": "character-swap-h3",
+   "dir": "character-swap-h3",
+   "summary": "Swap a person, face or object in an existing clip for a reference image using open-weights MiniMax H3 (local weights) with D3voz's one-click swap nodes, or an open LTX-2.3 motion-swap fallback.",
+   "files": {
+    "skill_md": 617,
+    "other_md": 6938,
+    "scripts": [
+     "scripts/comfy_client.py",
+     "scripts/preflight.py"
+    ],
+    "workflows": [
+     "workflows/h3_swap_face.api.json",
+     "workflows/h3_swap_object.api.json",
+     "workflows/h3_swap_simple.api.json",
+     "workflows/ltx23_motion_swap_open_fallback.api.json"
+    ],
+    "references": [
+     "references/requirements.md"
+    ],
+    "has_assets": true,
+    "other": []
+   },
+   "tokens": 617
+  },
+  {
+   "name": "comfyui-connect",
+   "dir": "comfyui-connect",
+   "summary": "Submit ComfyUI API-format workflows to any ComfyUI server (local, a Google Colab tunnel, or a hosted instance), poll for completion, download outputs, upload inputs, and cancel jobs.",
+   "files": {
+    "skill_md": 638,
+    "other_md": 0,
+    "scripts": [
+     "scripts/comfy_client.py"
+    ],
+    "workflows": [],
+    "references": [],
+    "has_assets": false,
+    "other": []
+   },
+   "tokens": 638
+  },
+  {
+   "name": "comfyui-preflight",
+   "dir": "comfyui-preflight",
+   "summary": "Check, before submitting, that a ComfyUI server has every node type and model weight file a workflow needs.",
+   "files": {
+    "skill_md": 429,
+    "other_md": 0,
+    "scripts": [
+     "scripts/preflight.py"
+    ],
+    "workflows": [],
+    "references": [],
+    "has_assets": false,
+    "other": []
+   },
+   "tokens": 429
+  },
+  {
+   "name": "continuity-check",
+   "dir": "continuity-check",
+   "summary": "Sweep adjacent shots and takes for continuity breaks (cast, wardrobe, props, grade, lighting, screen direction, timing) at plan level and take level, and report findings with proposed fixes - never ed",
+   "files": {
+    "skill_md": 437,
+    "other_md": 1739,
+    "scripts": [],
+    "workflows": [],
+    "references": [
+     "references/zerofield-continuity-check.md"
+    ],
+    "has_assets": false,
+    "other": []
+   },
+   "tokens": 437
+  },
+  {
+   "name": "control-to-video",
+   "dir": "control-to-video",
+   "summary": "Generate video that follows a control signal (depth, OpenPose skeleton or canny edges extracted from a reference or previs clip) with open-weights LTX-2 and Wan 2.2 Fun Control / Wan VACE in ComfyUI.",
+   "files": {
+    "skill_md": 827,
+    "other_md": 5507,
+    "scripts": [
+     "scripts/comfy_client.py",
+     "scripts/preflight.py"
+    ],
+    "workflows": [
+     "workflows/api/ltx2_canny_to_video.api.json",
+     "workflows/api/ltx2_depth_to_video.api.json",
+     "workflows/api/ltx2_pose_to_video.api.json",
+     "workflows/api/utility_openpose_video.api.json",
+     "workflows/api/utility_sdpose_video_to_pose_map.api.json",
+     "workflows/api/wan22_14b_fun_control.api.json",
+     "workflows/ui/ltx2_canny_to_video.ui.json",
+     "workflows/ui/ltx2_depth_to_video.ui.json",
+     "workflows/ui/ltx2_pose_to_video.ui.json",
+     "workflows/ui/utility_openpose_video.ui.json",
+     "workflows/ui/utility_sdpose_video_to_pose_map.ui.json",
+     "workflows/ui/wan22_14b_fun_control.ui.json",
+     "workflows/wan_vace_canny_control.api.json",
+     "workflows/wan_vace_canny_control.defaults.json",
+     "workflows/wan_vace_pose_control.api.json",
+     "workflows/wan_vace_pose_control.defaults.json"
+    ],
+    "references": [
+     "references/requirements.md"
+    ],
+    "has_assets": true,
+    "other": []
+   },
+   "tokens": 827
+  },
+  {
+   "name": "cut-wright",
+   "dir": "cut-wright",
+   "summary": "Post-production polish for assembled shorts - tight jump-cut trimming, dead-air removal and TikTok-style dynamic captions, all driven by one edit list so picture, narration and music stay in sync.",
+   "files": {
+    "skill_md": 1427,
+    "other_md": 0,
+    "scripts": [
+     "scripts/cutwright.py"
+    ],
+    "workflows": [],
+    "references": [],
+    "has_assets": false,
+    "other": []
+   },
+   "tokens": 1427
+  },
+  {
+   "name": "effect-recipe-read",
+   "dir": "effect-recipe-read",
+   "summary": "Reverse-engineer a video effect into a reusable JSON recipe: a local Qwen3-VL 8B reads START/MIDDLE/END frames of a reference clip and writes the end-frame and motion prompts, then an open LTX-2 + Qwe",
+   "files": {
+    "skill_md": 634,
+    "other_md": 2993,
+    "scripts": [
+     "scripts/comfy_client.py",
+     "scripts/preflight.py"
+    ],
+    "workflows": [
+     "workflows/forkfield_apply_open_ltx.api.json",
+     "workflows/forkfield_apply_open_ltx.defaults.json",
+     "workflows/forkfield_read_effect.api.json"
+    ],
+    "references": [
+     "references/forkfield-README.md",
+     "references/requirements.md"
+    ],
+    "has_assets": false,
+    "other": []
+   },
+   "tokens": 634
+  },
+  {
+   "name": "film-assembly",
+   "dir": "film-assembly",
+   "summary": "Cut the final film with ffmpeg - normalise clips to one size/fps, join with cuts or crossfades (optionally snapped to music beats), lay narration over a ducked music bed, and export for 16:9, 9:16, 1:",
+   "files": {
+    "skill_md": 532,
+    "other_md": 539,
+    "scripts": [
+     "scripts/assemble.py"
+    ],
+    "workflows": [],
+    "references": [
+     "references/fuobe-video-repurposer.md"
+    ],
+    "has_assets": false,
+    "other": []
+   },
+   "tokens": 532
+  },
+  {
+   "name": "flux3-klein-stills",
+   "dir": "flux3-klein-stills",
+   "summary": "Generate stills and keyframes with open-weights FLUX Klein (distilled FLUX 3 Klein, FLUX 3 Klein base with prompt upsampling, or FLUX.2 Klein 4B/9B) through ComfyUI.",
+   "files": {
+    "skill_md": 603,
+    "other_md": 1791,
+    "scripts": [
+     "scripts/comfy_client.py",
+     "scripts/preflight.py"
+    ],
+    "workflows": [
+     "workflows/flux2_klein_9b_t2i.api.json",
+     "workflows/flux2_klein_t2i_lean.api.json",
+     "workflows/flux3_klein_distilled_t2i.api.json",
+     "workflows/flux3_klein_t2i.api.json",
+     "workflows/flux3_klein_t2i_template.api.json"
+    ],
+    "references": [
+     "references/requirements.md"
+    ],
+    "has_assets": false,
+    "other": []
+   },
+   "tokens": 603
+  },
+  {
+   "name": "frame-interpolation",
+   "dir": "frame-interpolation",
+   "summary": "Raise a clip's frame rate (e.g.",
+   "files": {
+    "skill_md": 309,
+    "other_md": 1073,
+    "scripts": [
+     "scripts/comfy_client.py",
+     "scripts/preflight.py"
+    ],
+    "workflows": [
+     "workflows/film_frame_interpolation.api.json"
+    ],
+    "references": [
+     "references/requirements.md",
+     "references/rosesfield-frame-rate-film-README.md"
+    ],
+    "has_assets": false,
+    "other": []
+   },
+   "tokens": 309
+  },
+  {
+   "name": "google-colab-runner",
+   "dir": "google-colab-runner",
+   "summary": "Run video-director productions on Google Colab.",
+   "files": {
+    "skill_md": 1053,
+    "other_md": 2973,
+    "scripts": [
+     "scripts/colab.py",
+     "scripts/comfy_client.py",
+     "scripts/notebook.py",
+     "scripts/ui_to_api/convert.mjs",
+     "scripts/ui_to_api/validate_api.py"
+    ],
+    "workflows": [],
+    "references": [
+     "references/custom-nodes.lock.json",
+     "references/google-colab.md",
+     "references/gpu-tiers.json",
+     "references/models.json",
+     "references/ui-to-api.md",
+     "references/ui-to-api.report.json"
+    ],
+    "has_assets": false,
+    "other": [
+     "templates/runner.py",
+     "tests/mock_comfy.py",
+     "tests/test_static.py"
+    ]
+   },
+   "tokens": 1053
+  },
+  {
+   "name": "hook-and-script",
+   "dir": "hook-and-script",
+   "summary": "Writes the short-form script before any render - a 3-second retention hook, a pacing beat sheet that changes something every 4-5 seconds, and platform-native CTAs for TikTok, Instagram Reels and YouTu",
+   "files": {
+    "skill_md": 1316,
+    "other_md": 623,
+    "scripts": [
+     "scripts/script_lint.py"
+    ],
+    "workflows": [],
+    "references": [
+     "references/hook-patterns.md",
+     "references/platform-ctas.md"
+    ],
+    "has_assets": false,
+    "other": []
+   },
+   "tokens": 1316
+  },
+  {
+   "name": "image-edit",
+   "dir": "image-edit",
+   "summary": "Edit a still with open-weights Qwen-Image-Edit in ComfyUI - instruction edits, new camera angles, push-in, coverage close-ups, relighting, and outpainting to a new aspect.",
+   "files": {
+    "skill_md": 567,
+    "other_md": 4396,
+    "scripts": [
+     "scripts/comfy_client.py",
+     "scripts/preflight.py"
+    ],
+    "workflows": [
+     "workflows/qwen_edit_2509_angle_lightning.api.json",
+     "workflows/qwen_edit_2509_coverage_lightning.api.json",
+     "workflows/qwen_edit_2509_pushin_lightning.api.json",
+     "workflows/qwen_edit_2509_relight.api.json",
+     "workflows/qwen_edit_2511_angles.api.json",
+     "workflows/qwen_edit_2511_angles_set.api.json",
+     "workflows/qwen_edit_2511_instruct.api.json",
+     "workflows/qwen_edit_2511_layers_edit.api.json",
+     "workflows/qwen_edit_2511_try_on.api.json",
+     "workflows/qwen_image_outpaint_format.api.json"
+    ],
+    "references": [
+     "references/requirements.md"
+    ],
+    "has_assets": false,
+    "other": []
+   },
+   "tokens": 567
+  },
+  {
+   "name": "image-to-3d",
+   "dir": "image-to-3d",
+   "summary": "Turn a still (or 4 views) into a GLB mesh with open-weights TRELLIS.2 or Pixal3D in ComfyUI.",
+   "files": {
+    "skill_md": 352,
+    "other_md": 1849,
+    "scripts": [
+     "scripts/comfy_client.py",
+     "scripts/preflight.py"
+    ],
+    "workflows": [
+     "workflows/pixal3d_image_to_3d.api.json",
+     "workflows/pixal3d_multiview_to_3d.api.json",
+     "workflows/trellis2_image_to_3d.api.json"
+    ],
+    "references": [
+     "references/requirements.md"
+    ],
+    "has_assets": false,
+    "other": []
+   },
+   "tokens": 352
+  },
+  {
+   "name": "lip-sync",
+   "dir": "lip-sync",
+   "summary": "Make a character speak or sing to an audio track with open weights in ComfyUI - talking shot from a photo + audio (LTX-2.3), re-dub an existing video (LTX-2.3 IC-LoRA lipdub), or low-VRAM singing/talk",
+   "files": {
+    "skill_md": 479,
+    "other_md": 4048,
+    "scripts": [
+     "scripts/comfy_client.py",
+     "scripts/preflight.py"
+    ],
+    "workflows": [
+     "workflows/ltx23_ic_lora_lipdub_video.api.json",
+     "workflows/ltx23_lipsync_photo.api.json",
+     "workflows/wan21_infinitetalk_single.api.json"
+    ],
+    "references": [
+     "references/requirements.md",
+     "references/rosesfield-lipsync-photo-README.md"
+    ],
+    "has_assets": false,
+    "other": []
+   },
+   "tokens": 479
+  },
+  {
+   "name": "lora-training",
+   "dir": "lora-training",
+   "summary": "Train a LoRA (character, product, style or motion) for an open-weights image or video model with ostris/ai-toolkit, behind a hard human approval gate on the dataset.",
+   "files": {
+    "skill_md": 1085,
+    "other_md": 1903,
+    "scripts": [
+     "scripts/aitoolkit_config.py",
+     "scripts/dataset_check.py"
+    ],
+    "workflows": [],
+    "references": [
+     "references/agentY-lora-training.md"
+    ],
+    "has_assets": false,
+    "other": []
+   },
+   "tokens": 1085
+  },
+  {
+   "name": "ltx-iclora-utils",
+   "dir": "ltx-iclora-utils",
+   "summary": "LTX-2.3/2.5 IC-LoRA and LoRA utility graphs: motion transfer from a reference clip, motion-guided i2v, LTX-2.5 effects, plus official templates for subtitle and watermark removal, archival restoration",
+   "files": {
+    "skill_md": 784,
+    "other_md": 15671,
+    "scripts": [
+     "scripts/comfy_client.py",
+     "scripts/preflight.py"
+    ],
+    "workflows": [
+     "workflows/api/ltx23_ic_lora.api.json",
+     "workflows/api/ltx23_id_lora.api.json",
+     "workflows/api/ltx23_remove_subtitles.api.json",
+     "workflows/api/ltx23_remove_watermark.api.json",
+     "workflows/api/ltx23_restore_archival.api.json",
+     "workflows/api/ltx23_style_transition.api.json",
+     "workflows/ltx23_ic_lora_motion.api.json",
+     "workflows/ltx23_ic_lora_motion_guide.api.json",
+     "workflows/ltx25_effects.api.json",
+     "workflows/ui/ltx23_ic_lora.ui.json",
+     "workflows/ui/ltx23_id_lora.ui.json",
+     "workflows/ui/ltx23_remove_subtitles.ui.json",
+     "workflows/ui/ltx23_remove_watermark.ui.json",
+     "workflows/ui/ltx23_restore_archival.ui.json",
+     "workflows/ui/ltx23_style_transition.ui.json"
+    ],
+    "references": [
+     "references/requirements.md",
+     "references/rosesfield-effects-ltx25-README.md",
+     "references/rosesfield-motion-guide-ic-lora-README.md"
+    ],
+    "has_assets": false,
+    "other": []
+   },
+   "tokens": 784
+  },
+  {
+   "name": "ltx25-image-to-video",
+   "dir": "ltx25-image-to-video",
+   "summary": "Animate a still into a shot with open-weights LTX-2.5 in ComfyUI (image-to-video with optional last frame, or text-to-video), including LTX's native audio latent.",
+   "files": {
+    "skill_md": 525,
+    "other_md": 2413,
+    "scripts": [
+     "scripts/comfy_client.py",
+     "scripts/preflight.py"
+    ],
+    "workflows": [
+     "workflows/ltx25_i2v_two_pass.api.json",
+     "workflows/ltx25_start_frame_i2v.api.json",
+     "workflows/ltx25_t2v.api.json"
+    ],
+    "references": [
+     "references/requirements.md"
+    ],
+    "has_assets": false,
+    "other": []
+   },
+   "tokens": 525
+  },
+  {
+   "name": "multi-gpu-dispatch",
+   "dir": "multi-gpu-dispatch",
+   "summary": "Spread a production across several GPUs or ComfyUI servers: round-robin shots across server URLs with a stdlib dispatcher, or install ComfyUI-Distributed (parallel workers and tiles) or raylight (spli",
+   "files": {
+    "skill_md": 785,
+    "other_md": 10643,
+    "scripts": [
+     "scripts/comfy_client.py",
+     "scripts/dispatch.py",
+     "scripts/preflight.py"
+    ],
+    "workflows": [
+     "workflows/api/distributed_upscale_video.api.json",
+     "workflows/api/distributed_wan22_14b_t2v.api.json",
+     "workflows/api/raylight_ltx23_i2v.api.json",
+     "workflows/api/raylight_wan22.api.json",
+     "workflows/ui/distributed_upscale_video.ui.json",
+     "workflows/ui/distributed_wan22_14b_t2v.ui.json",
+     "workflows/ui/raylight_ltx23_i2v.ui.json",
+     "workflows/ui/raylight_wan22.ui.json"
+    ],
+    "references": [
+     "references/ComfyUI-Distributed-README.md",
+     "references/raylight-README.md",
+     "references/requirements.md"
+    ],
+    "has_assets": false,
+    "other": []
+   },
+   "tokens": 785
+  },
+  {
+   "name": "music-sfx",
+   "dir": "music-sfx",
+   "summary": "Generate music beds, songs and sound effects with open-weights ACE-Step 1.5, Stable Audio Open / Stable Audio 3 and MiniMax Music 3 in ComfyUI, using model-specific prompt rules.",
+   "files": {
+    "skill_md": 540,
+    "other_md": 1755,
+    "scripts": [
+     "scripts/comfy_client.py",
+     "scripts/preflight.py"
+    ],
+    "workflows": [
+     "workflows/music_ace_step15.api.json",
+     "workflows/music_minimax_music3.api.json",
+     "workflows/sfx_stable_audio_3.api.json",
+     "workflows/sfx_stable_audio_open.api.json"
+    ],
+    "references": [
+     "references/fuobe-audio-prompt-rules.md",
+     "references/requirements.md"
+    ],
+    "has_assets": false,
+    "other": []
+   },
+   "tokens": 540
+  },
+  {
+   "name": "one-take-vfx",
+   "dir": "one-take-vfx",
+   "summary": "Add a stylised VFX effect to an existing clip in one pass (set-on-fire, disintegrate, time-freeze, hologram, portal, rain-stop, levitate, aurora trails, liquid chrome, neon wireframe, particle bloom, ",
+   "files": {
+    "skill_md": 432,
+    "other_md": 1765,
+    "scripts": [
+     "scripts/comfy_client.py",
+     "scripts/preflight.py"
+    ],
+    "workflows": [
+     "workflows/one_take_vfx.api.json",
+     "workflows/one_take_vfx_preset_node.api.json"
+    ],
+    "references": [
+     "references/presets/aurora-trails.json",
+     "references/presets/disintegrate.json",
+     "references/presets/hologram.json",
+     "references/presets/levitate.json",
+     "references/presets/liquid-chrome.json",
+     "references/presets/neon-wireframe.json",
+     "references/presets/particle-bloom.json",
+     "references/presets/portal.json",
+     "references/presets/rain-stop.json",
+     "references/presets/set-on-fire.json",
+     "references/presets/slow-mo-debris.json",
+     "references/presets/time-freeze.json",
+     "references/requirements.md"
+    ],
+    "has_assets": true,
+    "other": []
+   },
+   "tokens": 432
+  },
+  {
+   "name": "previs-control-passes",
+   "dir": "previs-control-passes",
+   "summary": "Block a shot in 3D and export deterministic control passes (OpenPose skeleton MP4, depth MP4, subject alpha, 4x4 camera matrices, 24 fps previs) from ComfyUI Motion Previs Studio, then feed them to co",
+   "files": {
+    "skill_md": 745,
+    "other_md": 1655,
+    "scripts": [
+     "scripts/binding_apply.py",
+     "scripts/comfy_client.py",
+     "scripts/preflight.py"
+    ],
+    "workflows": [],
+    "references": [
+     "references/previs-ARCHITECTURE.md",
+     "references/previs-templates-README.md",
+     "references/requirements.md"
+    ],
+    "has_assets": false,
+    "other": []
+   },
+   "tokens": 745
+  },
+  {
+   "name": "reframe-aspect",
+   "dir": "reframe-aspect",
+   "summary": "Reframe a finished clip to another aspect ratio (16:9 to 9:16, 1:1, 4:5) by outpainting video with an open-weights LTX-2.3 IC-LoRA in ComfyUI, instead of cropping.",
+   "files": {
+    "skill_md": 343,
+    "other_md": 2487,
+    "scripts": [
+     "scripts/comfy_client.py",
+     "scripts/preflight.py"
+    ],
+    "workflows": [
+     "workflows/ltx23_video_reframe.api.json"
+    ],
+    "references": [
+     "references/requirements.md",
+     "references/rosesfield-reframe-README.md"
+    ],
+    "has_assets": false,
+    "other": []
+   },
+   "tokens": 343
+  },
+  {
+   "name": "relighting",
+   "dir": "relighting",
+   "summary": "Relight a still (change light direction, colour, time of day, or match a plate) with open-weights models: Qwen-Image-Edit 2509 relight, FLUX.2 Klein + normal-map lights (motionfield), or the Comfy-Org",
+   "files": {
+    "skill_md": 839,
+    "other_md": 1967,
+    "scripts": [
+     "scripts/comfy_client.py",
+     "scripts/preflight.py"
+    ],
+    "workflows": [
+     "workflows/api/qwen_edit_2509_relight.api.json",
+     "workflows/klein_relight_normals.api.json",
+     "workflows/klein_relight_normals.defaults.json",
+     "workflows/normals_from_da3.api.json",
+     "workflows/normals_from_da3.defaults.json",
+     "workflows/ui/character_portrait_relighting.ui.json",
+     "workflows/ui/qwen_edit_2509_relight.ui.json"
+    ],
+    "references": [
+     "references/requirements.md"
+    ],
+    "has_assets": true,
+    "other": []
+   },
+   "tokens": 839
+  },
+  {
+   "name": "restyle",
+   "dir": "restyle",
+   "summary": "Restyle or re-motion an existing clip with open-weights LTX (IC-LoRA depth/union control restyle, or LTX-2.5 motion guide from a reference video).",
+   "files": {
+    "skill_md": 434,
+    "other_md": 2416,
+    "scripts": [
+     "scripts/comfy_client.py",
+     "scripts/preflight.py"
+    ],
+    "workflows": [
+     "workflows/ltx25_motion_guide.api.json",
+     "workflows/ltx_ic_lora_depth_restyle.api.json"
+    ],
+    "references": [
+     "references/requirements.md"
+    ],
+    "has_assets": false,
+    "other": []
+   },
+   "tokens": 434
+  },
+  {
+   "name": "setup-bootstrap",
+   "dir": "setup-bootstrap",
+   "summary": "First step of every studio run.",
+   "files": {
+    "skill_md": 1341,
+    "other_md": 0,
+    "scripts": [
+     "scripts/bootstrap.py"
+    ],
+    "workflows": [],
+    "references": [],
+    "has_assets": false,
+    "other": []
+   },
+   "tokens": 1341
+  },
+  {
+   "name": "ship-reel",
+   "dir": "ship-reel",
+   "summary": "End-to-end short-form packaging.",
+   "files": {
+    "skill_md": 1142,
+    "other_md": 0,
+    "scripts": [
+     "scripts/ship.py"
+    ],
+    "workflows": [],
+    "references": [],
+    "has_assets": false,
+    "other": []
+   },
+   "tokens": 1142
+  },
+  {
+   "name": "shot-planning",
+   "dir": "shot-planning",
+   "summary": "Staged preproduction from a sentence or script to a locked shot list - beats, shots with camera/duration/narration, per-shot prompts, cost and time estimate - with human approval gates and no auto-spe",
+   "files": {
+    "skill_md": 545,
+    "other_md": 5987,
+    "scripts": [],
+    "workflows": [],
+    "references": [
+     "references/zerofield-crew-preproduction.md",
+     "references/zerofield-previs-blocking.md",
+     "references/zerofield-shot-beats.md"
+    ],
+    "has_assets": false,
+    "other": []
+   },
+   "tokens": 545
+  },
+  {
+   "name": "shot-qc",
+   "dir": "shot-qc",
+   "summary": "Model-free quality control for rendered shots and final cuts using ffprobe/ffmpeg measurements: duration, aspect, audio present, frozen frames, black frames, hard-cut count, flicker, soft (blurry) fra",
+   "files": {
+    "skill_md": 677,
+    "other_md": 0,
+    "scripts": [
+     "scripts/hyperkut_export_qc.py",
+     "scripts/media_info.py",
+     "scripts/shot_qc.py"
+    ],
+    "workflows": [],
+    "references": [],
+    "has_assets": false,
+    "other": []
+   },
+   "tokens": 677
+  },
+  {
+   "name": "shot-transitions",
+   "dir": "shot-transitions",
+   "summary": "Generate a bridging transition clip between two shots (first-frame/last-frame video) with open-weights LTX-2.5 or LTX-2.3 transition LoRA via Seam's graphs, with an optional VLM that describes both fr",
+   "files": {
+    "skill_md": 503,
+    "other_md": 1788,
+    "scripts": [
+     "scripts/comfy_client.py",
+     "scripts/preflight.py"
+    ],
+    "workflows": [
+     "workflows/seam_describe_frames.api.json",
+     "workflows/seam_ltx23_transition.api.json",
+     "workflows/seam_ltx25_flf2v_transition.api.json"
+    ],
+    "references": [
+     "references/requirements.md",
+     "references/seam-presets.py.txt",
+     "references/seam-slots.json"
+    ],
+    "has_assets": false,
+    "other": []
+   },
+   "tokens": 503
+  },
+  {
+   "name": "still-qa",
+   "dir": "still-qa",
+   "summary": "Judge loop for generated stills and video frames using an open-weights vision-language model (e.g.",
+   "files": {
+    "skill_md": 502,
+    "other_md": 0,
+    "scripts": [
+     "scripts/judge.py"
+    ],
+    "workflows": [],
+    "references": [],
+    "has_assets": false,
+    "other": []
+   },
+   "tokens": 502
+  },
+  {
+   "name": "story-bible",
+   "dir": "story-bible",
+   "summary": "Write and maintain a story bible - logline, cast sheets with locked visual descriptors, locations, props, style/LUT, voice - that every prompt, shot and check reads from.",
+   "files": {
+    "skill_md": 504,
+    "other_md": 38528,
+    "scripts": [],
+    "workflows": [],
+    "references": [
+     "references/fuobe-character-sheet.md",
+     "references/seriesmith-episode-script.md"
+    ],
+    "has_assets": false,
+    "other": []
+   },
+   "tokens": 504
+  },
+  {
+   "name": "studio-director",
+   "dir": "studio-director",
+   "summary": "Master entrypoint for the whole AI video studio.",
+   "files": {
+    "skill_md": 2090,
+    "other_md": 461,
+    "scripts": [
+     "scripts/studio.py"
+    ],
+    "workflows": [],
+    "references": [
+     "references/pipeline.md"
+    ],
+    "has_assets": false,
+    "other": []
+   },
+   "tokens": 2090
+  },
+  {
+   "name": "subtitles-captions",
+   "dir": "subtitles-captions",
+   "summary": "Make captions and subtitles - SRT/ASS from the shot plan's narration timing or from Whisper ASR (open weights, local ComfyUI node), then burn them in or ship a sidecar with ffmpeg.",
+   "files": {
+    "skill_md": 561,
+    "other_md": 1208,
+    "scripts": [
+     "scripts/captions.py",
+     "scripts/comfy_client.py",
+     "scripts/make_srt.py",
+     "scripts/preflight.py"
+    ],
+    "workflows": [
+     "workflows/whisper_asr_segments.api.json"
+    ],
+    "references": [
+     "references/requirements.md"
+    ],
+    "has_assets": true,
+    "other": []
+   },
+   "tokens": 561
+  },
+  {
+   "name": "thumbnail-cover",
+   "dir": "thumbnail-cover",
+   "summary": "Makes the cover and thumbnail for a short - extracts the highest-contrast usable keyframe from the final cut (or generates a dedicated cover still with the open-weights FLUX Klein route), sets a bold ",
+   "files": {
+    "skill_md": 1237,
+    "other_md": 0,
+    "scripts": [
+     "scripts/cover.py"
+    ],
+    "workflows": [],
+    "references": [],
+    "has_assets": false,
+    "other": []
+   },
+   "tokens": 1237
+  },
+  {
+   "name": "video-director",
+   "dir": "video-director",
+   "summary": "Top-level orchestrator that turns a one-line video idea into a finished short (story short, product spot, music-video snippet) on ComfyUI (local, Google Colab or Comfy Cloud) using only open-weights m",
+   "files": {
+    "skill_md": 3915,
+    "other_md": 9237,
+    "scripts": [
+     "scripts/direct.py"
+    ],
+    "workflows": [],
+    "references": [
+     "references/examples/music-video-20s.manifest.json",
+     "references/examples/music-video-20s.md",
+     "references/examples/product-spot-15s.manifest.json",
+     "references/examples/product-spot-15s.md",
+     "references/examples/story-short-30s.manifest.json",
+     "references/examples/story-short-30s.md",
+     "references/manifest.schema.json",
+     "references/quality-playbook.md",
+     "references/routing.md"
+    ],
+    "has_assets": false,
+    "other": []
+   },
+   "tokens": 3915
+  },
+  {
+   "name": "video-inpaint-remove",
+   "dir": "video-inpaint-remove",
+   "summary": "Remove or replace an object in a video using a mask, with open-weights Wan 2.1 VACE or LTX-2.3 in-painting in ComfyUI (tracked mask, feathering, original pixels kept outside the mask).",
+   "files": {
+    "skill_md": 461,
+    "other_md": 3845,
+    "scripts": [
+     "scripts/comfy_client.py",
+     "scripts/preflight.py"
+    ],
+    "workflows": [
+     "workflows/ltx23_inpaint_remove.api.json",
+     "workflows/wan_vace_inpaint_remove.api.json"
+    ],
+    "references": [
+     "references/openframe-workflows-README.md",
+     "references/requirements.md"
+    ],
+    "has_assets": true,
+    "other": []
+   },
+   "tokens": 461
+  },
+  {
+   "name": "video-upscale",
+   "dir": "video-upscale",
+   "summary": "Upscale and restore generated video or stills with open-weights SeedVR2 in ComfyUI (one-step diffusion restoration).",
+   "files": {
+    "skill_md": 367,
+    "other_md": 1485,
+    "scripts": [
+     "scripts/comfy_client.py",
+     "scripts/preflight.py"
+    ],
+    "workflows": [
+     "workflows/seedvr2_image_upscale.api.json",
+     "workflows/seedvr2_video_upscale.api.json"
+    ],
+    "references": [
+     "references/requirements.md",
+     "references/rosesfield-upscale-video-README.md"
+    ],
+    "has_assets": false,
+    "other": []
+   },
+   "tokens": 367
+  },
+  {
+   "name": "virality-audit",
+   "dir": "virality-audit",
+   "summary": "Audits a finished short before publishing - dead-air gaps in audio and picture, caption safe-zone placement, pacing density (average shot length, longest hold, motion in the first 3 seconds), loudness",
+   "files": {
+    "skill_md": 1129,
+    "other_md": 323,
+    "scripts": [
+     "scripts/audit.py"
+    ],
+    "workflows": [],
+    "references": [
+     "references/thresholds.md"
+    ],
+    "has_assets": false,
+    "other": []
+   },
+   "tokens": 1129
+  },
+  {
+   "name": "voice-and-sfx",
+   "dir": "voice-and-sfx",
+   "summary": "Builds the final soundtrack for a short - layers narration, a ducked music bed, looping ambience/foley, whooshes on cuts and beat-synced hit SFX into one FFmpeg mix, and muxes it onto the picture with",
+   "files": {
+    "skill_md": 1220,
+    "other_md": 384,
+    "scripts": [
+     "scripts/mix_audio.py"
+    ],
+    "workflows": [],
+    "references": [
+     "references/sfx-recipes.md"
+    ],
+    "has_assets": false,
+    "other": []
+   },
+   "tokens": 1220
+  },
+  {
+   "name": "voiceover",
+   "dir": "voiceover",
+   "summary": "Narration and voice-over with open-weights Chatterbox Multilingual TTS (23 languages, optional voice reference) in ComfyUI, following one-voice narration rules.",
+   "files": {
+    "skill_md": 512,
+    "other_md": 2415,
+    "scripts": [
+     "scripts/comfy_client.py",
+     "scripts/preflight.py"
+    ],
+    "workflows": [
+     "workflows/voice_change_chatterbox.api.json",
+     "workflows/voice_chatterbox_multilingual.api.json"
+    ],
+    "references": [
+     "references/fuobe-narration-rules.md",
+     "references/requirements.md",
+     "references/rosesfield-voice-chatterbox-README.md"
+    ],
+    "has_assets": false,
+    "other": []
+   },
+   "tokens": 512
+  }
+ ]
+}
