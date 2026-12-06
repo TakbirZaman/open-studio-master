@@ -139,7 +139,7 @@ def parse_routes(routing_md):
     return routes
 
 
-def build(pack, out):
+def build(pack, out, slim=False):
     skills = []
     skill_md_tokens = 0
     for skill_dir in sorted(p for p in pack.iterdir() if p.is_dir()):
@@ -153,9 +153,16 @@ def build(pack, out):
             "name": name or skill_dir.name,
             "dir": skill_dir.name,
             "summary": first_sentence(desc),
-            "files": inv,
             "tokens": inv["skill_md"],
         }
+        if slim:
+            # The router needs the summary, not the file list. budget.py only needs
+            # a reference count. Dropping the inventories takes the index from
+            # ~55 KB to ~12 KB, which is most of its size.
+            entry["refs"] = len(inv["references"])
+        else:
+            entry["files"] = inv
+            entry["tokens"] = inv["skill_md"]
         if name and name != skill_dir.name:
             entry["name_mismatch"] = True
         skills.append(entry)
@@ -207,12 +214,14 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="Build the routing/context index from an open-higgsfield pack.")
     ap.add_argument("--pack", type=Path, required=True, help="path to the pack's skills/ directory")
     ap.add_argument("--out", type=Path, default=Path("references/index.json"))
+    ap.add_argument("--slim", action="store_true",
+                    help="omit the per-file inventory (recommended for a shipped index)")
     args = ap.parse_args(argv)
 
     if not args.pack.is_dir():
         print("error: --pack is not a directory: %s" % args.pack, file=sys.stderr)
         return 2
-    index = build(args.pack, args.out)
+    index = build(args.pack, args.out, slim=args.slim)
     if index["counts"]["skills"] == 0:
         print("error: no SKILL.md found under %s" % args.pack, file=sys.stderr)
         return 1

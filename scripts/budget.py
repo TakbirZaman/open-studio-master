@@ -59,8 +59,8 @@ def plan(index, need, top):
         return None
     chosen = routes[0]
     skill = skill_cost(index, chosen["skill"])
-    skill_md = skill["files"]["skill_md"] if skill else 0
-    has_refs = bool(skill and skill["files"]["references"])
+    skill_md = skill.get("tokens", 0) if skill else 0
+    has_refs = bool(skill.get("refs") or (skill.get("files") or {}).get("references"))
     return {
         "route": chosen,
         "skill": skill,
